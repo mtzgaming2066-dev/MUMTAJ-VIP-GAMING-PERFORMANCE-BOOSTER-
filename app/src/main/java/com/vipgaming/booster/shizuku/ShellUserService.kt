@@ -23,7 +23,7 @@ class ShellUserService : IShellService.Stub() {
             val exitCode = process.waitFor()
             "EXIT=$exitCode\n$output".trim()
         } catch (t: Throwable) {
-            "EXIT=-1\n${t.message ?: "Command execution failed"}"
+            "EXIT=-1\n" + (t.message ?: "Command execution failed")
         }
     }
 
