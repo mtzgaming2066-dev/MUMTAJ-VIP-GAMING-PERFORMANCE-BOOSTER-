@@ -38,7 +38,7 @@ data class UserProfile(val name: String, val email: String, val photo: Uri?, val
 
 @Composable
 fun MomtajAiScreen() {
-    var step by remember { mutableStateOf("choose") } // choose, gmail_list, fb_login, email_login, profile_setup, chat, features, developer
+    val prefs = LocalContext.current.getSharedPreferences("momtaj_prefs", 0); var step by remember { mutableStateOf(if (prefs.getString("name", null) != null) "chat" else "choose") } // choose, gmail_list, fb_login, email_login, profile_setup, chat, features, developer
     var tempEmail by remember { mutableStateOf("") }
     var tempPass by remember { mutableStateOf("") }
     var tempName by remember { mutableStateOf("") }
@@ -143,7 +143,7 @@ fun MomtajAiScreen() {
             Spacer(modifier = Modifier.height(16.dp))
             Button(onClick = {
                 if (tempName.isNotEmpty()) {
-                    profile = UserProfile(tempName, tempEmail, tempPhoto, tempMethod)
+                    profile = UserProfile(tempName, tempEmail, tempPhoto, tempMethod); prefs.edit().putString("name", tempName).putString("email", tempEmail).apply()
                     step = "chat"
                 }
             }, modifier = Modifier.fillMaxWidth()) { Text("Continue to Chat") }
