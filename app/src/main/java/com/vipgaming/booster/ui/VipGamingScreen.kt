@@ -101,7 +101,7 @@ import androidx.compose.ui.unit.sp
   Text("SETTINGS", color=Color.White, fontSize=22.sp)
   Spacer(Modifier.height(10.dp))
   Text("Performance Mode: $perf", color=Color.White, fontSize=16.sp)
-  Row{ Button(onClick={perf="Boost"; ok("Boost Mode ON")}){Text("Boost")} Spacer(Modifier.width(8.dp)); Button(onClick={perf="Balance"; ok("Balance Mode ON")}){Text("Balance")} Spacer(Modifier.width(8.dp)); Button(onClick={perf="Battery"; ok("Battery Mode ON")}){Text("Battery")} }
+  Row{ Button(onClick={perf="Boost"; ok("Boost Mode ON")}){Text("Boost")} Box(Modifier.width(8.dp)); Button(onClick={perf="Balance"; ok("Balance Mode ON")}){Text("Balance")} Box(Modifier.width(8.dp)); Button(onClick={perf="Battery"; ok("Battery Mode ON")}){Text("Battery")} }
   Spacer(Modifier.height(12.dp))
   Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically){
    Text("Notifications", color=Color.White, modifier=Modifier.weight(1f)); Switch(checked=notif, onCheckedChange={notif=it; ok(if(it)"Notifications ON" else "Notifications OFF")})
@@ -111,7 +111,7 @@ import androidx.compose.ui.unit.sp
   }
   Spacer(Modifier.height(12.dp))
   Text("Language: $lang", color=Color.White, fontSize=16.sp)
-  Row{ Button(onClick={lang="Hindi"; ok("Hindi Selected")}){Text("Hindi")} Spacer(Modifier.width(8.dp)); Button(onClick={lang="English"; ok("English Selected")}){Text("English")} }
+  Row{ Button(onClick={lang="Hindi"; ok("Hindi Selected")}){Text("Hindi")} Box(Modifier.width(8.dp)); Button(onClick={lang="English"; ok("English Selected")}){Text("English")} }
   Spacer(Modifier.height(12.dp))
   GlassCard("Theme","Liquid Glass / Black - Already Applied"){ ok("Theme: Liquid Glass Black") }
   GlassCard("About","MTZ GAMING PERFORMANCE V3"){ ok("MTZ V3 - Made for Vivo") }
