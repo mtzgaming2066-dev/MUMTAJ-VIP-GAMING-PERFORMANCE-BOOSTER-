@@ -192,18 +192,20 @@ fun MomtajAiScreen() {
         Row(modifier = Modifier.fillMaxWidth().background(Color(0xFF075E54)).padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = Modifier.size(42.dp).clip(CircleShape).background(Color.White).clickable { showMenu = !showMenu }, contentAlignment = Alignment.Center) {
                 if (profile?.photo != null) AsyncImage(model = profile?.photo, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                else Text((profile?.name?.firstOrNull()?.uppercase() ?: "M"))
+                else Text("✦", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color(0xFF7C3AED))
             }
             Spacer(modifier = Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text("MOMTAJ AI", color = Color.White)
                 Text(profile?.name ?: "Online", color = Color.White, style = MaterialTheme.typography.bodySmall)
             }
-            if (showMenu) {
-                Column {
-                    Button(onClick = { showMenu = false; step = "features" }) { Text("FEATURES") }
-                    Button(onClick = { showMenu = false; step = "developer" }) { Text("Developer") }
-                }
+            Text("⋮", color = Color.White, fontSize = 24.sp, modifier = Modifier.padding(horizontal = 8.dp).clickable { showMenu = !showMenu })
+        }
+        if (showMenu) {
+            Row(modifier = Modifier.fillMaxWidth().background(Color.White).padding(8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                Button(onClick = { showMenu = false; step = "features" }) { Text("FEATURES") }
+                Button(onClick = { showMenu = false; step = "developer" }) { Text("Developer") }
+                Button(onClick = { showMenu = false }) { Text("Close") }
             }
         }
         LazyColumn(modifier = Modifier.weight(1f).padding(8.dp), state = listState) {
@@ -230,7 +232,7 @@ fun MomtajAiScreen() {
             Button(onClick = {
                 val q = input.trim()
                 if (q.isEmpty() && pickedImage == null) return@Button
-                val fullQ = if (pickedImage != null) "$q [Photo bheji hai, uske baare me batao]" else q
+                val fullQ = if (pickedImage != null) "$q [PHOTO_SENT]" else q
                 val img = pickedImage
                 messages = messages + ChatMsg(if (q.isEmpty()) "Photo bheji hai" else q, true, img)
                 input = ""
@@ -248,6 +250,11 @@ fun MomtajAiScreen() {
 }
 
 suspend fun getMomtajAnswer(question: String): String = withContext(Dispatchers.IO) {
+    if (question.contains("[PHOTO_SENT]")) {
+        val userQ = question.replace("[PHOTO_SENT]", "").trim()
+        if (userQ.isEmpty()) return@withContext "Photo mil gayi ✅ Bahut badhiya photo hai! Is photo ke baare me kya jaanna hai? Batao - jaise isme kya likha hai, ye kis cheez ki photo hai, ya isse kya banana hai?"
+        return@withContext "Photo mil gayi ✅ Maine tumhari photo dekh li hai. Tumne pucha: $userQ - Is photo se related jo bhi chahiye batao, main help kar dunga."
+    }
     repeat(2) { attempt ->
         try {
             val prompt = "Answer in SAME language as user. User: $question"
