@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -143,7 +144,7 @@ fun MomtajAiScreen() {
             Spacer(modifier = Modifier.height(16.dp))
             Button(onClick = {
                 if (tempName.isNotEmpty()) {
-                    profile = UserProfile(tempName, tempEmail, tempPhoto, tempMethod); prefs.edit().putString("name", tempName).putString("email", tempEmail).apply()
+                    profile = UserProfile(tempName, tempEmail, tempPhoto, tempMethod); with(prefs.edit()) { putString("name", tempName); putString("email", tempEmail); apply() }
                     step = "chat"
                 }
             }, modifier = Modifier.fillMaxWidth()) { Text("Continue to Chat") }
