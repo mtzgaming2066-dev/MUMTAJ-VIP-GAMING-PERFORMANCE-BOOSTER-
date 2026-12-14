@@ -1,4 +1,8 @@
 package com.vipgaming.booster.ui
+import androidx.compose.foundation.border
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Brush
 
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
