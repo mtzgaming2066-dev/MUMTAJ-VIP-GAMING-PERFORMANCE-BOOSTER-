@@ -57,18 +57,22 @@ fun MomtajAiScreen() {
     val gmailList = listOf("user@gmail.com", "momtaj@gmail.com", "mtzgaming2066@gmail.com")
 
     if (step == "choose") {
-        Column(modifier = Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.Center) {
-            Text("MOMTAJ AI", style = MaterialTheme.typography.headlineLarge)
-            Text("ChatGPT jaisa - Sab kuch, Har Language me")
-            Spacer(modifier = Modifier.height(24.dp))
-            Button(onClick = { tempMethod = "Google"; step = "gmail_list" }, modifier = Modifier.fillMaxWidth()) { Text("Continue with Google") }
-            Spacer(modifier = Modifier.height(8.dp))
-            Button(onClick = { tempMethod = "Facebook"; step = "fb_login" }, modifier = Modifier.fillMaxWidth()) { Text("Continue with Facebook") }
-            Spacer(modifier = Modifier.height(8.dp))
-            Button(onClick = { tempMethod = "Email"; step = "email_login" }, modifier = Modifier.fillMaxWidth()) { Text("Continue with Email") }
-            Spacer(modifier = Modifier.height(24.dp))
-            Text("Developer: MOMTAJ REJA")
-            Text("Contact us: mtzgaming2066@gmail.com")
+        Column(modifier = Modifier.fillMaxSize().background(Color.White).padding(24.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+            // PREVIEW WALA LOGO - M nahi, sirf sparkle
+            Box(modifier = Modifier.size(100.dp).clip(CircleShape).background(Brush.linearGradient(listOf(Color(0xFF7C3AED), Color(0xFF3B82F6), Color(0xFFA855F7)))), contentAlignment = Alignment.Center) {
+                Text("✦", color = Color.White, fontSize = 52.sp, fontWeight = FontWeight.Bold)
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+            Text("MOMTAJ AI", style = MaterialTheme.typography.headlineLarge, color = Color.Black, fontWeight = FontWeight.ExtraBold, fontSize = 36.sp)
+            Spacer(modifier = Modifier.height(32.dp))
+            Button(onClick = { tempMethod = "Google"; step = "gmail_list" }, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(28.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7C3AED))) { Text("Continue with Google", color = Color.White, fontSize = 16.sp) }
+            Spacer(modifier = Modifier.height(12.dp))
+            Button(onClick = { tempMethod = "Facebook"; step = "fb_login" }, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(28.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7C3AED))) { Text("Continue with Facebook", color = Color.White, fontSize = 16.sp) }
+            Spacer(modifier = Modifier.height(12.dp))
+            Button(onClick = { tempMethod = "Email"; step = "email_login" }, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(28.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7C3AED))) { Text("Continue with Email", color = Color.White, fontSize = 16.sp) }
+            Spacer(modifier = Modifier.height(36.dp))
+            Text("Developer: MOMTAJ REJA", color = Color.Black, fontWeight = FontWeight.Bold)
+            Text("Contact us: mtzgaming2066@gmail.com", color = Color(0xFF666666))
         }
         return
     }
