@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <!-- Required on Android 11+ to query installed launchable games/apps -->
     <queries>
         <intent>
@@ -11,7 +13,7 @@
 
     <application
         android:allowBackup="false"
-        android:label="MTZ GAMING PERFORMANCE"
+        android:label="MOMTAJ AI" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
 
