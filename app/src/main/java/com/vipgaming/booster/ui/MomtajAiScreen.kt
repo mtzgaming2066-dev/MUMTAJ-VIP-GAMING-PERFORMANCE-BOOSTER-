@@ -147,30 +147,17 @@ fun MomtajAiScreen() {
         Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
             Text("MOMTAJ AI FEATURES", style = MaterialTheme.typography.headlineMedium)
             Spacer(modifier = Modifier.height(12.dp))
-            LazyColumn {
-                items(listOf(
-                    "1. Unlimited Chat - Jitna chaho utna pucho, koi limit nahi" to "ChatGPT jaisa unlimited sawal-jawab, har topic par.",
-                    "2. Har Language - Jis language me pucho usi me jawab" to "Hindi, English, Nepali, Urdu, Bengali - sab me samajhta hai.",
-                    "3. Photo Chat - Photo bhej ke uske baare me pucho" to "Photo select karo, chat me dikhega, AI uspe jawab dega.",
-                    "4. Copy / Select Text - Koi bhi jawab copy karo" to "Long press karke select karo, ya Copy button dabao.",
-                    "5. Fast Answer - Fast model se 1-2 sec me jawab" to "Auto-retry ke saath, net slow ho to bhi khud try karega.",
-                    "6. Login
-cat >> app/src/main/java/com/vipgaming/booster/ui/MomtajAiScreen.kt << 'EOF'
-    if (step == "features") {
-        Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
-            Text("MOMTAJ AI FEATURES", style = MaterialTheme.typography.headlineMedium)
-            Spacer(modifier = Modifier.height(12.dp))
             val feats = listOf(
                 "1. Unlimited Chat - Jitna chaho utna pucho, koi limit nahi",
                 "2. Har Language - Hindi, English, Urdu, Bengali - sab me samajhta hai",
-                "3. Photo Chat - Photo bhejo, AI uspe jawab dega, photo chat me dikhega",
-                "4. Copy / Select Text - Koi bhi jawab long press karke copy karo",
-                "5. Fast Answer - Fast model + Auto-retry, net slow ho to bhi khud try karega",
-                "6. Login - Google Gmail select, Facebook, Email + Password sab se login",
-                "7. Profile - Apna photo + Name / Username, upar circle me dikhega",
+                "3. Photo Chat - Photo bhejo, AI uspe jawab dega",
+                "4. Copy / Select Text - Long press karke copy karo",
+                "5. Fast Answer - Fast model + Auto-retry",
+                "6. Login - Google Gmail, Facebook, Email sab se login",
+                "7. Profile - Apna photo + Name, upar circle me dikhega",
                 "8. ChatGPT jaisa Design - Wahi background, wahi typing bar",
-                "9. Code / Notes / Story - Code, essay, notes sab likh sakta hai",
-                "10. Free - 100% Free, koi paisa nahi"
+                "9. Code / Notes / Story - Sab likh sakta hai",
+                "10. Free - 100% Free"
             )
             feats.forEach { Text(it, modifier = Modifier.padding(vertical = 6.dp)) }
             Spacer(modifier = Modifier.height(16.dp))
