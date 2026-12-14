@@ -11,7 +11,7 @@
 
     <application
         android:allowBackup="false"
-        android:label="VipGaming"
+        android:label="MTZ GAMING PERFORMANCE"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar">
 
